@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perplexity Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-item active" data-page="search">
+            <i data-lucide="search"></i>
+            <span>Search</span>
+        </div>
+        <div class="sidebar-item" data-page="computer">
+            <i data-lucide="monitor"></i>
+            <span>Computer</span>
+        </div>
+        <div class="sidebar-item" id="new-thread-btn">
+            <i data-lucide="plus"></i>
+            <span>New thread</span>
+        </div>
+        <div class="sidebar-item" data-page="history">
+            <i data-lucide="history"></i>
+            <span>History</span>
+        </div>
+        <div class="sidebar-item" data-page="discover">
+            <i data-lucide="compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="sidebar-item" data-page="spaces">
+            <i data-lucide="layout-grid"></i>
+            <span>Spaces</span>
+        </div>
+        <div class="sidebar-item" data-page="finance">
+            <i data-lucide="trending-up"></i>
+            <span>Finance</span>
+        </div>
+        <div class="sidebar-item" data-page="health">
+            <i data-lucide="heart"></i>
+            <span>Health</span>
+        </div>
+        <div class="sidebar-item" data-page="more">
+            <i data-lucide="more-horizontal"></i>
+            <span>More</span>
+        </div>
+
+        <!-- Recent Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Recent</div>
+            <div class="sidebar-section-subtitle">Recent and active threads will appear here.</div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-item">
+                <i data-lucide="user"></i>
+                <span>Sign In</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-container">
+        <!-- Landing View -->
+        <div id="landing-view" class="landing-view">
+            <h1 class="logo">perplexity</h1>
+            
+            <!-- Uploaded Files Banner (Landing) -->
+            <div class="uploaded-files-banner" id="uploaded-files-landing"></div>
+
+            <div class="search-container">
+                <div class="search-box" id="search-box-landing">
+                    <textarea class="search-input" id="search-input-landing" placeholder="Ask anything..." rows="1"></textarea>
+                    
+                    <div class="search-actions">
+                        <div class="left-actions">
+                            <button class="action-btn upload-btn" id="upload-btn-landing" title="Upload PDF">
+                                <i data-lucide="paperclip"></i>
+                                Attach
+                            </button>
+                            <button class="action-btn pill-btn">
+                                <i data-lucide="monitor"></i>
+                                Computer +
+                            </button>
+                        </div>
+                        
+                        <div class="right-actions">
+                            <button class="action-btn">
+                                Model
+                                <i data-lucide="chevron-down" style="margin-left: 4px; margin-right: 0;"></i>
+                            </button>
+                            <button class="action-btn" style="border: none;" title="Voice input">
+                                <i data-lucide="mic" style="margin-right: 0;"></i>
+                            </button>
+                            <button class="submit-btn" id="submit-landing" title="Submit">
+                                <i data-lucide="arrow-right" style="margin-right: 0;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat View -->
+        <div id="chat-view" class="chat-view hidden">
+            <div class="chat-messages" id="chat-messages"></div>
+
+            <div class="chat-input-area">
+                <!-- Uploaded Files Banner (Chat) -->
+                <div class="uploaded-files-banner" id="uploaded-files-chat"></div>
+                
+                <div class="search-container">
+                    <div class="search-box" id="search-box-chat">
+                        <textarea class="search-input" id="search-input-chat" placeholder="Ask follow-up..." rows="1"></textarea>
+                        
+                        <div class="search-actions">
+                            <div class="left-actions">
+                                <button class="action-btn upload-btn" id="upload-btn-chat" title="Upload PDF">
+                                    <i data-lucide="paperclip"></i>
+                                    Attach
+                                </button>
+                                <button class="action-btn pill-btn">
+                                    <i data-lucide="monitor"></i>
+                                    Computer +
+                                </button>
+                            </div>
+                            
+                            <div class="right-actions">
+                                <button class="action-btn">
+                                    Model
+                                    <i data-lucide="chevron-down" style="margin-left: 4px; margin-right: 0;"></i>
+                                </button>
+                                <button class="action-btn" style="border: none;" title="Voice input">
+                                    <i data-lucide="mic" style="margin-right: 0;"></i>
+                                </button>
+                                <button class="submit-btn" id="submit-chat" title="Submit">
+                                    <i data-lucide="arrow-right" style="margin-right: 0;"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Hidden file input -->
+    <input type="file" id="file-input" accept=".pdf" style="display: none;">
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
